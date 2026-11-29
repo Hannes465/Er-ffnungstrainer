@@ -18,11 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
-/* =====================================================================
-   Eröffnungstrainer – Designsystem „Schachakademie“
-   Graphit als Grund, warmes Elfenbein für helle Flächen und Text,
-   Schachbrettgrün für Hauptaktionen, gedämpftes Kupfer für Akzente.
-   ===================================================================== */
+
 :root{
   /* Flächen */
   --bg:#141518; --bg-2:#18191d; --surface:#1e2025; --surface-2:#24272d; --raise:#2b2e35;
@@ -67,7 +63,7 @@ button:disabled{cursor:not-allowed}
 .note{font-size:13px;color:var(--muted)}
 .up{color:var(--good)}.down{color:var(--bad)}.flat{color:var(--muted)}
 
-/* ---------- Rahmen: Kopf, Inhalt, Navigation ---------- */
+
 .top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));
   background:var(--bg-2);border-bottom:1px solid var(--line)}
@@ -85,18 +81,19 @@ button:disabled{cursor:not-allowed}
 main{grid-area:main;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .view{max-width:640px;margin:0 auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:16px}
 
-.tabs{grid-area:nav;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg-2);border-top:1px solid var(--line);
+.tabs{grid-area:nav;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg-2);border-top:1px solid var(--line);
   padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;
   text-decoration:none;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.01em;white-space:nowrap;min-width:0;transition:color .15s}
 .tabs a span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tabs a .ic{width:22px;height:22px}
+@media (max-width:430px){.tabs a{font-size:10px;letter-spacing:-.015em;padding:6px 0}}
 .tabs a:hover{color:var(--ink-2)}
 .tabs a[aria-current="page"]{color:var(--ink)}
 .tabs a[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;border-radius:2px;background:var(--copper)}
 .tabs a[aria-current="page"] .ic{color:var(--copper)}
 
-/* ---------- Typografie ---------- */
+
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .phead h1,.ptitle{font-family:var(--sans);font-weight:700;font-size:28px;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .phead .sub{color:var(--muted);font-size:14px;margin-top:6px}
@@ -114,7 +111,7 @@ main{grid-area:main;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touc
 .tag i{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted)}
 .tag.w i{background:var(--pc-w)}.tag.b i{background:var(--pc-b)}
 
-/* ---------- Karten und Listen ---------- */
+
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:16px;box-shadow:var(--sh-1)}
 .card.soft{background:var(--bg-2);box-shadow:none}
 .grid2{display:grid;gap:12px}
@@ -143,7 +140,7 @@ details.card{padding:4px 16px}
 details.card[open]{padding-bottom:16px}
 details p{font-size:14px;color:var(--ink-2)}
 
-/* ---------- Buttons ---------- */
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 18px;border-radius:var(--r-m);
   border:1px solid transparent;background:var(--green);color:var(--ivory);font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;
   transition:background-color .15s,border-color .15s,color .15s,transform .05s;white-space:nowrap}
@@ -178,14 +175,14 @@ details p{font-size:14px;color:var(--ink-2)}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset}
 
-/* ---------- Formulare ---------- */
+
 .stack{display:flex;flex-direction:column;gap:12px}
 .lab{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--ink-2)}
 .field{width:100%;height:var(--tap);border:1px solid var(--line-2);border-radius:var(--r-m);background:var(--bg-2);padding:0 14px;font:inherit;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .field:hover{border-color:#4a4f59}
 .field:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px var(--copper-soft)}
 
-/* ---------- Statuszeile ---------- */
+
 .msg{display:flex;align-items:center;gap:12px;min-height:52px;border-radius:var(--r-m);padding:10px 14px;background:var(--surface);border:1px solid var(--line);
   border-left:3px solid var(--line-2);font-size:15px;font-weight:500}
 .msg i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted)}
@@ -412,6 +409,27 @@ details p{font-size:14px;color:var(--ink-2)}
   .phead h1,.ptitle{font-size:32px}
   .view{padding:28px 24px 40px}
 }
+/* Aufgaben */
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.stg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;color:inherit;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px;transition:border-color .15s,background-color .15s}
+button.stg:not(:disabled):hover{border-color:var(--line-2);background:var(--surface-2)}
+.stg .num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.stg .num .ic{width:18px;height:18px}
+.stg.done .num{background:rgba(127,179,122,.16);border-color:transparent;color:var(--good)}
+.stg.cur{border-color:var(--green-hi)}
+.stg.cur .num{background:var(--green);border-color:transparent;color:var(--ink)}
+.stg.lock{opacity:.5;cursor:not-allowed}
+.stg .info{display:flex;flex-direction:column;min-width:0}
+.stg .info b{font-size:15px;font-weight:600}
+.stg .s{font-size:13px;color:var(--muted);margin-top:2px}
+.stg .pips{margin:8px 0 0;flex-wrap:wrap}
+.stg .cnt{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.grp-h{margin:6px 0 -4px}
+.goal h3{font-size:17px;font-weight:700;line-height:1.3;margin-top:4px;text-wrap:balance}
+.goal p{margin-top:8px}
+.backl{margin-bottom:-8px}
+.filters .btn.sm{flex:none}
 @media (min-width:1000px){
   body{grid-template-columns:228px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "nav main"}
   .tabs{display:flex;flex-direction:column;gap:4px;padding:20px 12px;border-top:0;border-right:1px solid var(--line)}
@@ -436,6 +454,7 @@ details p{font-size:14px;color:var(--ink-2)}
 <main id="main">
   <section class="view" id="v-ueben"></section>
   <section class="view" id="v-liste" hidden></section>
+  <section class="view" id="v-aufgaben" hidden></section>
   <section class="view" id="v-partie" hidden></section>
   <section class="view" id="v-analyse" hidden></section>
   <section class="view" id="v-stats" hidden></section>
@@ -592,11 +611,11 @@ OPENINGS.forEach(o=>{
 
 /* ---------- Speicher ---------- */
 const SK='eroeffnungstrainer-v1';
-let P={lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[]};
+let P={lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:800,rn:0,rh:[]}};
 try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.lines)P=Object.assign(P,s)}catch(e){}
 function saveLocal(){try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}}
 function save(){saveLocal();if(syncOn){dirty=true;scheduleFlush()}}
-const emptyP=()=>({lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[]});
+const emptyP=()=>({lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:800,rn:0,rh:[]}});
 const today=()=>new Date().toISOString().slice(0,10);
 const LS=k=>P.lines[k]||{box:0,seen:0,perfect:0,last:0};
 
@@ -757,6 +776,7 @@ function bookMoves(S){
 const expected=S=>S.line.moves[S.ply];
 function userTurn(S){
   if(S.phase==='review')return !!TA.gid&&!S.busy;
+  if(S.phase==='puz'||S.phase==='endg')return !!S.pz&&!S.busy&&!S.finished&&S.game.turn()===S.side&&!S.game.game_over();
   if(!S.line||S.busy)return false;
   const g=S.game;
   if(S.phase==='line')return !S.finished&&g.turn()===S.side&&S.ply<S.line.moves.length;
@@ -790,6 +810,8 @@ function tryMove(from,to){
   const S=T;
   if(!userTurn(S))return;
   if(S.phase==='review'){reviewMove(from,to);return}
+  if(S.phase==='puz'){puzMove(S,from,to);return}
+  if(S.phase==='endg'){endMove(S,from,to);return}
   if(S.phase==='play'){playMove(S,from,to);return}
   if(S.phase==='game'){gameMove(S,from,to);return}
   const m=S.game.move({from,to,promotion:'q'});
@@ -1058,6 +1080,7 @@ function renderBoard(){
   const g=T.game, sqs=squares();
   let hintSq=null;
   if(T.phase==='line'&&userTurn(T)&&T.hintLvl>=2){const e=g.move(expected(T));g.undo();hintSq=e.from}
+  if(T.phase==='puz'&&userTurn(T)&&T.hintLvl>=1){const e=g.move(T.sol[T.ply]);g.undo();hintSq=e.from}
   let checkSq=null;
   if(g.in_check())sqs.forEach(s=>{const p=g.get(s);if(p&&p.type==='k'&&p.color===g.turn())checkSq=s});
   const tg=new Map();
@@ -1112,6 +1135,7 @@ function toggleArrow(f,t){const d=drawing(),i=d.arrows.findIndex(a=>a.f===f&&a.t
 function toggleCircle(s){const d=drawing(),i=d.circles.indexOf(s);if(i>=0)d.circles.splice(i,1);else d.circles.push(s)}
 // Bester Zug laut Stockfish (nur im Analysemodus)
 function engineArrow(){
+  if(T===TP){const h=TP.hintArrow;return h&&h.fen===T.game.fen()?h:null}
   if(T!==TA||!TA.gid)return null;
   const g=gameById(TA.gid);if(!g)return null;
   let u=null;
@@ -1240,6 +1264,8 @@ const ICONS={
   trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
   alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
   equal:'<path d="M5 9h14M5 15h14"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   knight:'<path d="M8 21h10M9 21c0-3 1-5 3-7l-3-1-2 2-2-1 1-4 4-5h2l1-2 1 2c3 1 5 4 5 8v8"/>'
 };
 const I=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';
@@ -1434,7 +1460,7 @@ function renderStats(){
     OPENINGS.map(o=>{const m=mastery(o.L);return '<li><div>'+esc(o.name)+'<small>'+(o.side==='w'?'Weiß':'Schwarz')+' · '+m.l+' in Arbeit</small></div><div class="n">'+m.m+'/'+m.n+'</div>'+progBar(m.m,m.l,m.n)+'</li>'}).join('')+'</ul></div>'+
     '<div class="stack"><div class="card"><div class="card-h"><h3>Problemstellen</h3></div>'+
     (trouble.length?'<ul class="list">'+trouble.map(([k,x])=>'<li><div>'+esc(OP[x.op].name)+'<small>'+(x.h.length?'nach '+moveText(x.h).replace(/<[^>]+>/g,''):'erster Zug')+'</small></div><div class="n">'+x.err+' Fehler</div></li>').join('')+'</ul>':'<p class="small muted">Noch keine – spiel ein paar Linien.</p>')+
-    '</div>'+gamesCard()+'</div></div>'+
+    '</div>'+gamesCard()+puzCard()+'</div></div>'+
     '<div class="grid2">'+kontoCard()+'<div class="card soft"><div class="card-h"><h3>Daten</h3></div><p class="small muted" style="margin-bottom:12px">Setzt Linien, Statistik und Partien auf diesem Gerät'+(auth?' und in deinem Konto':'')+' zurück.</p>'+
       btn('b-reset','trash','Fortschritt zurücksetzen',{v:'danger'})+'</div></div>';
   bindKonto();
@@ -1452,14 +1478,373 @@ function streak(){
 function route(){
   const v=(location.hash||'#ueben').slice(1);
   const base=v.split('/')[0];
-  const ok=v==='konto'?'stats':['ueben','liste','partie','analyse','stats'].includes(base)?base:'ueben';
-  if(ok==='ueben')T=TT;if(ok==='partie')T=TG;if(ok==='analyse')T=TA;
+  const ok=v==='konto'?'stats':['ueben','liste','aufgaben','partie','analyse','stats'].includes(base)?base:'ueben';
+  if(ok==='ueben')T=TT;if(ok==='partie')T=TG;if(ok==='analyse')T=TA;if(ok==='aufgaben')T=TP;
   document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+ok);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===ok?'page':'false'));
-  if(ok==='ueben'||ok==='partie')renderTrainer();if(ok==='liste')renderList();if(ok==='stats')renderStats();if(ok==='analyse')renderAnalyse();
+  if(ok==='ueben'||ok==='partie')renderTrainer();if(ok==='liste')renderList();if(ok==='stats')renderStats();if(ok==='analyse')renderAnalyse();if(ok==='aufgaben')renderPuzzles();
   $('#main').scrollTop=0;
   if(v==='konto'){const k=$('#konto');if(k)k.scrollIntoView({block:'start'})}
 }
+/* ---------- Aufgaben: Taktik und Grundlagen ---------- */
+// Alle Stellungen und Lösungen sind mit Stockfish geprüft.
+const THEMES=[
+  {k:'mattbild',g:'grund',n:'Mattbilder',d:'Die wichtigsten Mattmuster auf einen Blick erkennen.',goal:'Setze matt in einem Zug.',
+    idea:'Mattbilder kehren in echten Partien immer wieder. Wer sie kennt, sieht Chancen sofort – und erkennt die Gefahr für den eigenen König.'},
+  {k:'mattfuehr',g:'grund',n:'Mattführung',d:'Mit wenig Material gegen Stockfish mattsetzen.',idea:''},
+  {k:'bauer',g:'grund',n:'Bauer zur Dame',d:'Durchbruch, Opposition und Umwandlung.',goal:'Bring einen Bauern durch.',
+    idea:'Im Endspiel entscheidet oft ein einzelner Bauer. Zähle die Züge bis zur Umwandlung, bevor du losläufst.'},
+  {k:'gabel',g:'taktik',n:'Gabel',d:'Eine Figur greift zwei Ziele gleichzeitig an.',goal:'Finde die Gabel und gewinne Material.',
+    idea:'Springer, Bauern und Damen sind die besten Gabelfiguren. Suche ungedeckte Figuren und den König: Zwei Ziele auf einmal kann der Gegner selten beide retten.'},
+  {k:'fessel',g:'taktik',n:'Fesselung',d:'Eine Figur kann nicht ziehen, ohne Wertvolleres preiszugeben.',goal:'Nutze die Fesselung und gewinne Material.',
+    idea:'Eine gefesselte Figur ist ein ideales Ziel: Greif sie mit etwas Billigem an – sie kann nicht weglaufen.'},
+  {k:'spiess',g:'taktik',n:'Spieß',d:'Die wertvolle Figur muss weichen, die dahinter fällt.',goal:'Finde den Spieß und gewinne Material.',
+    idea:'Die umgekehrte Fesselung: Vorn steht die wertvollere Figur, oft der König. Sie muss ausweichen, und die Figur dahinter geht verloren.'},
+  {k:'abzug',g:'taktik',n:'Abzug & Doppelschach',d:'Eine Figur zieht weg und gibt die Linie einer anderen frei.',goal:'Finde den Abzug.',
+    idea:'Beim Abzug greifen zwei Figuren zugleich an: die ziehende und die, deren Linie frei wird. Ist eine davon ein Schach, bleibt keine Zeit für beides.'},
+  {k:'matt2',g:'taktik',n:'Matt in 2',d:'Opfer öffnen den Weg zum Mattbild.',goal:'Setze matt in zwei Zügen.',
+    idea:'Oft öffnet ein Opfer den Weg zu einem bekannten Mattbild. Prüfe zuerst alle Schachs und alle Schlagzüge – auch die verrückten.'}
+];
+const THEME={};THEMES.forEach(t=>THEME[t.k]=t);
+// [id, Thema, FEN, Lösung (SAN, abwechselnd du/Gegner), Schwierigkeit, Name, Erklärung, Extras]
+const RAW=[
+  ['m11','mattbild','4k3/8/4K3/8/8/8/8/7R w - - 0 1','Rh8#',400,'Turmmatt am Rand','Dein König nimmt dem gegnerischen die Felder davor, der Turm setzt auf der Grundreihe matt.'],
+  ['m12','mattbild','7k/Q7/6K1/8/8/8/8/8 w - - 0 1','Qg7#',450,'Damenmatt mit König','Die Dame setzt direkt vor dem König matt, gedeckt von deinem König. Qa8 geht übrigens auch.'],
+  ['m10','mattbild','7k/R7/8/8/8/8/1R4PP/6K1 w - - 0 1','Rb8#',500,'Treppenmatt','Ein Turm sperrt die 7. Reihe, der andere setzt auf der 8. matt.'],
+  ['m1','mattbild','6k1/1b3ppp/8/8/8/2n5/5PPP/4R1K1 w - - 0 1','Re8#',550,'Grundreihenmatt','Der König ist hinter seinen eigenen Bauern eingesperrt – ein Turm auf der Grundreihe genügt.'],
+  ['m2','mattbild','3r2k1/Q4ppp/8/8/8/8/5PPP/6K1 b - - 0 1','Rd1#',600,'Grundreihenmatt','Auch Weiß hat kein Luftloch gemacht. Ein Zug wie h3 hätte das verhindert.'],
+  ['m9','mattbild','5rk1/5pp1/8/7Q/8/3B4/5PPP/6K1 w - - 0 1','Qh7#',650,'Damenmatt auf h7','Läufer und Dame zielen gemeinsam auf h7 – das klassische Matt gegen die kurze Rochade.'],
+  ['m3','mattbild','r5k1/5p1p/6pQ/8/3B4/8/5PPP/6K1 w - - 0 1','Qg7#',700,'Kuss des Todes','Die Dame setzt direkt neben dem König matt, gedeckt vom Läufer auf der langen Diagonale.'],
+  ['m4','mattbild','6rk/6pp/8/q5N1/8/8/6PP/6K1 w - - 0 1','Nf7#',750,'Ersticktes Matt','Der König ist von seinen eigenen Figuren eingemauert – ein einzelner Springer setzt matt.'],
+  ['m6','mattbild','7k/1R6/5N2/8/8/8/4rPPP/6K1 w - - 0 1','Rh7#',800,'Arabisches Matt','Der Springer deckt den Turm und nimmt dem König g8. Eines der ältesten Mattbilder überhaupt.'],
+  ['m5','mattbild','2r5/4Nppk/8/3R4/8/8/5PPP/6K1 w - - 0 1','Rh5#',850,'Anastasias Matt','Der Springer auf e7 nimmt dem König g8 und g6, der Turm setzt auf der h-Linie matt.'],
+  ['m8','mattbild','3rkr2/pp4pp/8/8/2Q5/8/PP3PPP/6K1 w - - 0 1','Qe6#',850,'Epaulettenmatt','Die eigenen Türme stehen wie Schulterklappen neben dem König und nehmen ihm die Fluchtfelder.'],
+  ['m7','mattbild','2kr4/p2n4/2p5/8/5B2/8/4BPPP/6K1 w - - 0 1','Ba6#',900,'Bodens Matt','Zwei Läufer auf sich kreuzenden Diagonalen setzen den lang rochierten König matt.'],
+  ['g4','gabel','2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1','Ne7+ Kf8 Nxc8',650,'Springergabel','Ne7 gibt Schach und greift gleichzeitig die Dame an.'],
+  ['g5','gabel','3q3k/6pp/8/4N3/8/8/5PPP/6K1 w - - 0 1','Nf7+ Kg8 Nxd8',700,'Springergabel','Von f7 aus trifft der Springer König und Dame zugleich.'],
+  ['g1','gabel','r3k3/pp3ppp/8/1N6/8/8/PPP2PPP/4K3 w - - 0 1','Nc7+ Kd8 Nxa8',750,'Familiengabel','Das Feld c7 ist ein Klassiker: Schach auf e8 und Angriff auf den Turm a8.'],
+  ['g6','gabel','3q4/6kp/6p1/8/5N2/8/5PPP/6K1 w - - 0 1','Ne6+ Kf7 Nxd8+',800,'Springergabel','Ohne Bauern auf d7 und f7 ist e6 ein Traumfeld für den Springer.'],
+  ['g2','gabel','6k1/ppp2ppp/2n1b3/8/2PP4/5N2/PP3PPP/2B3K1 w - - 0 1','d5 Bxd5 cxd5',900,'Bauerngabel','Der gedeckte Bauer greift Springer und Läufer an. Einer von beiden geht verloren.'],
+  ['g3','gabel','4k3/ppp2ppp/8/8/7n/8/PP3PPP/3QK3 w - - 0 1','Qa4+ c6 Qe4+',950,'Damengabel','Die Dame gibt Schach und trifft auf der 4. Reihe gleichzeitig den Springer h4.',{alts:['Qa4+ c6 Qxh4']}],
+  ['f1','fessel','4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/6K1 w - - 0 1','d5',800,'Fesselung','Der Springer c6 ist an den König gefesselt. Der Bauer greift ihn an – er kann nicht weg.'],
+  ['f3','fessel','4k3/pp3ppp/3p4/4n3/8/8/PP3PPP/4R1K1 w - - 0 1','f4',850,'Fesselung auf der Linie','Der Turm fesselt den Springer an den König. Mit f4 wird er angegriffen und geht verloren.'],
+  ['f2','fessel','6k1/pp4pp/4q3/8/8/1P1B4/P4PPP/6K1 w - - 0 1','Bc4 Qxc4 bxc4',1000,'Fesselung der Dame','Die Dame ist an den König gefesselt. Mehr als den Läufer kann sie dafür nicht bekommen.'],
+  ['s1','spiess','8/3k3r/8/8/8/8/5K2/R7 w - - 0 1','Ra7+ Kc6 Rxh7',700,'Turmspieß','Schach auf der 7. Reihe – der König weicht, der Turm dahinter fällt.'],
+  ['s2','spiess','r7/5p2/8/3k4/6B1/8/6PK/8 w - - 0 1','Bf3+ Ke5 Bxa8',750,'Läuferspieß','König und Turm stehen auf derselben Diagonale.'],
+  ['s4','spiess','2q5/8/2k5/8/8/8/5PPP/R5K1 w - - 0 1','Rc1+ Kb7 Rxc8',800,'Turmspieß','König und Dame auf der c-Linie: Erst Schach, dann fällt die Dame.'],
+  ['s3','spiess','q7/8/2k5/8/8/8/5PPP/4Q1K1 w - - 0 1','Qe4+ Kd6 Qxa8',850,'Damenspieß','Die lange Diagonale: König vorn, Dame dahinter.'],
+  ['a2','abzug','3q2k1/5pp1/8/8/8/3B4/5PPP/3R2K1 w - - 0 1','Bh7+ Kxh7 Rxd8',900,'Abzugsangriff','Der Läufer gibt Schach und gibt dabei die d-Linie für den Turm frei.'],
+  ['a3','abzug','7k/7p/q4R2/8/8/8/1B3PPP/6K1 w - - 0 1','Rf8#',950,'Doppelschach','Turm und Läufer geben gleichzeitig Schach. Der König muss ziehen – aber kein Feld ist frei.'],
+  ['a1','abzug','3qk3/pp3ppp/8/4N3/8/8/PP3PPP/4R1K1 w - - 0 1','Nc6+ Kd7 Nxd8',1000,'Abzugsschach','Der Springer zieht mit Abzugsschach vom Turm weg und greift dabei die Dame an.',{alts:['Nc6+ Kd7 Rd1+']}],
+  ['x1','matt2','3r3k/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1','Qg8+ Rxg8 Nf7#',1000,'Philidors Vermächtnis','Das Damenopfer zwingt den Turm nach g8 – danach ist der König erstickt.'],
+  ['d1','matt2','r4rk1/pp3ppp/5n2/6BQ/8/3B4/5PPP/6K1 w - - 0 1','Bxf6 gxf6 Qxh7#',1050,'Verteidiger beseitigen','Der Springer f6 war der einzige Verteidiger von h7. Nach seinem Abtausch ist h7 nicht mehr zu halten.',{goal:'Beseitige den Verteidiger und setze matt.'}],
+  ['x2','matt2','2r4k/pp2N1pp/8/7Q/8/3R4/5PPP/6K1 w - - 0 1','Qxh7+ Kxh7 Rh3#',1100,'Anastasias Matt','Nach dem Damenopfer auf h7 steht das Anastasia-Mattbild: Springer e7 plus Turm auf der h-Linie.',{alts:['Ng6+ Kg8 Qd5#']}],
+  ['x3','matt2','2kr4/pp1n4/2n5/8/5B2/5Q2/4BPPP/6K1 w - - 0 1','Qxc6+ bxc6 Ba6#',1150,'Bodens Matt','Das Damenopfer reißt die Bauernabdeckung auf, dann setzen die Läufer über Kreuz matt.'],
+  ['u1','bauer','7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1','b6 cxb6 a6 bxa6 c6',1200,'Bauerndurchbruch','Drei gegen drei – und doch kommt ein weißer Bauer durch, weil der schwarze König zu weit weg ist.'],
+  ['e1','mattfuehr','8/8/3k4/8/8/8/8/4K2Q w - - 0 1',null,0,'Dame gegen König','Drück den König mit der Dame an den Rand (Springerabstand halten), hol deinen König heran und setze dann matt. Vorsicht vor Patt!',{goal:'mate',lim:15}],
+  ['e3','mattfuehr','8/8/8/3k4/8/8/8/R3K2R w - - 0 1',null,0,'Zwei Türme','Treppenmatt: Die Türme geben abwechselnd Schach und schieben den König Reihe für Reihe an den Rand.',{goal:'mate',lim:12}],
+  ['e2','mattfuehr','8/8/4k3/8/8/8/8/R3K3 w - - 0 1',null,0,'Turm gegen König','Schneide den König mit dem Turm ab, stell deinen König in Opposition und gib dann Schach – Reihe für Reihe zum Rand.',{goal:'mate',lim:25}],
+  ['e4','mattfuehr','8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1',null,0,'Zwei Läufer','Die Läufer bilden nebeneinander eine Wand. Treib den König in eine Ecke, dein König hilft mit.',{goal:'mate',lim:30}],
+  ['e5','mattfuehr','8/8/8/4k3/8/8/8/1N2KB2 w - - 0 1',null,0,'Läufer und Springer','Das schwerste Grundmatt: Es geht nur in einer Ecke, die der Läufer beherrscht. Treib den König dorthin.',{goal:'mate',lim:40}],
+  ['e6','bauer','8/4k3/8/8/8/4K3/4P3/8 w - - 0 1',null,0,'Opposition','Der König gehört vor den Bauern. Wer die Opposition hat, gewinnt – mit einem Bauernzug holst du sie dir zurück.',{goal:'promote',lim:20}],
+  ['e7','bauer','1K6/1P2k3/8/8/8/8/2r5/3R4 w - - 0 1',null,0,'Turmendspiel','Der Turm hält den gegnerischen König fern und schirmt deinen König vor Schachs ab. Erst wenn alles sicher ist, wird umgewandelt.',{goal:'promote',lim:25}]
+];
+// Gespiegelte Fassung: dieselbe Aufgabe mit vertauschten Farben
+const swapCase=s=>s.replace(/[a-z]/gi,c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase());
+const flipSan=s=>s.replace(/[1-8]/g,d=>9-d);
+function flipFen(f){
+  const [b,t,c,e,h,n]=f.split(' ');
+  return [swapCase(b.split('/').reverse().join('/')),t==='w'?'b':'w',c==='-'?'-':swapCase(c),e==='-'?'-':flipSan(e),h,n].join(' ');
+}
+const TASKS=[],TASK={};
+function addTask(o){TASKS.push(o);TASK[o.id]=o}
+RAW.forEach(r=>{
+  const o=Object.assign({id:r[0],th:r[1],fen:r[2],sol:r[3]?r[3].split(' '):null,r:r[4],n:r[5],x:r[6]},r[7]||{});
+  if(o.alts)o.alts=o.alts.map(a=>a.split(' '));
+  addTask(o);
+  if(o.sol)addTask(Object.assign({},o,{id:o.id+'s',fen:flipFen(o.fen),sol:o.sol.map(flipSan),alts:o.alts&&o.alts.map(a=>a.map(flipSan)),r:o.r+50,flip:true}));
+});
+const themeTasks=k=>TASKS.filter(t=>t.th===k).sort((a,b)=>(!!a.flip-!!b.flip)||(a.r-b.r)).map(t=>t.id);
+const STAGES=[
+  {n:'Erste Matts',d:'Turm, Dame und die Grundreihe.',ids:['m11','m12','m10','m1','m2']},
+  {n:'Dame gegen König',d:'Dein erstes Matt gegen Stockfish.',ids:['e1']},
+  {n:'Gabeln',d:'Zwei Ziele mit einem Zug.',ids:['g4','g5','g1','g6','g2','g3']},
+  {n:'Mattbilder',d:'Kuss des Todes, ersticktes Matt, Anastasia und mehr.',ids:['m9','m3','m4','m6','m5','m8','m7']},
+  {n:'Matt mit Türmen',d:'Mit zwei Türmen und mit einem Turm.',ids:['e3','e2']},
+  {n:'Fesselung',d:'Gefesselte Figuren gewinnen.',ids:['f1','f3','f2']},
+  {n:'Spieß',d:'Der König weicht, dahinter fällt etwas.',ids:['s1','s2','s4','s3']},
+  {n:'Abzug & Doppelschach',d:'Zwei Angriffe mit einem Zug.',ids:['a2','a3','a1']},
+  {n:'Bauer zur Dame',d:'Opposition, Durchbruch, Turmendspiel.',ids:['e6','u1','e7']},
+  {n:'Matt in 2',d:'Opfer, die zum Mattbild führen.',ids:['x1','d1','x2','x3']},
+  {n:'Mit Schwarz',d:'Dieselben Motive aus der anderen Richtung.',ids:['m4s','g1s','f1s','s2s','a2s','x1s','m7s','g3s']},
+  {n:'Meisterstück',d:'Matt mit zwei Läufern und mit Läufer und Springer.',ids:['e4','e5']}
+];
+
+function PZ(){if(!P.puz||!P.puz.s)P.puz={s:{},r:800,rn:0,rh:[]};return P.puz}
+const PS=id=>PZ().s[id]||{ok:0,fail:0,last:0};
+const solved=id=>PS(id).ok>0;
+const stageCount=i=>STAGES[i].ids.filter(solved).length;
+const unlocked=i=>i===0||(unlocked(i-1)&&stageCount(i-1)>=Math.ceil(STAGES[i-1].ids.length*.7));
+const openStages=()=>STAGES.map((x,i)=>unlocked(i));
+function nextPathTask(){
+  for(let i=0;i<STAGES.length;i++){
+    if(!unlocked(i))return null;
+    const id=STAGES[i].ids.find(x=>!solved(x));
+    if(id)return {si:i,id};
+  }
+  return null;
+}
+function goalText(t){
+  if(t.goal==='mate')return 'Setze gegen Stockfish matt – in höchstens '+t.lim+' Zügen.';
+  if(t.goal==='promote')return 'Mach gegen Stockfish eine neue Dame und behalte sie – in höchstens '+t.lim+' Zügen.';
+  if(t.goal)return t.goal;
+  if(t.th==='mattbild')return THEME.mattbild.goal;
+  if(t.sol[t.sol.length-1].includes('#')&&t.th!=='abzug')return 'Setze matt in '+Math.ceil(t.sol.length/2)+(t.sol.length>1?' Zügen.':' Zug.');
+  return THEME[t.th].goal;
+}
+const taskTitle=(t,open)=>open?t.n:THEME[t.th].n; // Name erst nach dem Lösen, er verrät sonst das Motiv
+
+const TP=newState('puzzle','v-aufgaben');TP.pz=null;TP.queue=[];TP.qi=0;TP.src=null;
+let puzTab='pfad';
+function paintP(){if(live(TP))renderPuzzles()}
+function startTask(id,queue,src){
+  const S=TP,t=TASK[id];
+  Object.assign(S,{pz:t,queue:queue||[id],src:src||{k:'theme',th:t.th},game:new Chess(t.fen),ply:0,sel:null,last:null,busy:false,finished:false,
+    errHere:0,lineErr:0,hintLvl:0,hintUsed:false,shown:false,hintArrow:null,result:null,draw:null,moves:0,promoted:false,sol:t.sol,gen:++GEN});
+  S.qi=Math.max(0,S.queue.indexOf(id));S.side=S.game.turn();S.phase=t.goal==='mate'||t.goal==='promote'?'endg':'puz';
+  S.msg={k:'you',t:(S.side==='w'?'Weiß':'Schwarz')+' ist am Zug – du spielst '+(S.side==='w'?'Weiß.':'Schwarz.')};
+  if(location.hash.slice(1)!=='aufgaben')location.hash='#aufgaben';else renderPuzzles();
+  document.getElementById('main').scrollTop=0;
+}
+function puzHome(){TP.pz=null;TP.gen=++GEN;TP.busy=false;renderPuzzles()}
+function startTheme(k){const ids=themeTasks(k);startTask(ids.find(x=>!solved(x))||ids[0],ids,{k:'theme',th:k})}
+function startStage(i){const ids=STAGES[i].ids;startTask(ids.find(x=>!solved(x))||ids[0],ids,{k:'path',si:i})}
+function startRandom(){
+  const r=PZ().r,pool=TASKS.filter(t=>THEME[t.th].g==='taktik'||t.th==='mattbild');
+  const fresh=pool.filter(t=>!solved(t.id)),use=fresh.length?fresh:pool;
+  const cur=TP.pz&&TP.pz.id;
+  const pick=use.filter(t=>t.id!==cur).map(t=>({t,d:Math.abs(t.r-r)+Math.random()*250})).sort((a,b)=>a.d-b.d)[0];
+  startTask((pick||{t:use[0]}).t.id,null,{k:'rand'});
+}
+function nextTask(){
+  const S=TP;
+  if(S.src.k==='rand'){startRandom();return}
+  if(S.qi+1<S.queue.length){startTask(S.queue[S.qi+1],S.queue,S.src);return}
+  if(S.src.k==='path'){const n=nextPathTask();if(n){startTask(n.id,STAGES[n.si].ids,{k:'path',si:n.si});return}}
+  puzHome();
+}
+function boardShake(){const bw=inView('.boardwrap');if(bw){bw.classList.remove('shake');void bw.offsetWidth;bw.classList.add('shake')}}
+
+// Taktik und Mattbilder: feste Lösung, falsche Züge springen zurück
+function puzMove(S,from,to){
+  const h=S.game.history();
+  const m=S.game.move({from,to,promotion:'q'});
+  if(!m){S.sel=null;renderBoard();return}
+  const line=[S.pz.sol,...(S.pz.alts||[])].find(l=>h.every((x,i)=>l[i]===x)&&l[S.ply]===m.san);
+  if(line||S.game.in_checkmate()){
+    if(line)S.sol=line;
+    S.last=[m.from,m.to];S.sel=null;S.ply++;S.errHere=0;S.hintLvl=0;S.hintArrow=null;
+    if(S.game.in_checkmate()||S.ply>=S.sol.length){puzDone(S,true);flash(m.to,'right');return}
+    S.msg={k:'ok',t:'Richtig! Und weiter …'};S.busy=true;paintP();flash(m.to,'right');
+    const gen=S.gen;
+    setTimeout(()=>{
+      if(gen!==S.gen)return;
+      const r=S.sol[S.ply];
+      animateMove(S,r,()=>{
+        if(gen!==S.gen)return;
+        const mm=S.game.move(r);S.last=[mm.from,mm.to];S.ply++;S.busy=false;
+        S.msg={k:'you',t:'Der Gegner antwortet '+de(mm.san)+'. Wie geht es weiter?'};paintP();
+      });
+    },520);
+  }else{
+    S.game.undo();S.sel=null;S.errHere++;S.lineErr++;
+    if(S.errHere>=2)S.hintLvl=Math.max(S.hintLvl,1);
+    S.msg={k:'err',t:S.errHere===1?de(m.san)+' ist nicht die Lösung. Versuch es nochmal!':S.errHere===2?'Auch nicht. Die richtige Figur ist jetzt markiert.':'Noch nicht – du kannst dir die Lösung zeigen lassen.'};
+    paintP();flash(to,'wrong');boardShake();
+  }
+}
+function puzHint(){
+  const S=TP;if(!userTurn(S))return;
+  S.hintUsed=true;
+  if(S.phase==='endg'){
+    const fen=S.game.fen(),gen=S.gen;
+    S.msg={k:'you',t:'Stockfish sucht den besten Zug …'};S.hintWait=true;paintP();
+    Eng.analyse(fen,{ms:900,multipv:1}).then(a=>{
+      if(gen!==S.gen)return;S.hintWait=false;
+      if(a.best&&S.game.fen()===fen){S.hintArrow={fen,f:a.best.slice(0,2),t:a.best.slice(2,4)};S.msg={k:'you',t:'Der blaue Pfeil zeigt Stockfishs besten Zug.'}}
+      paintP();
+    },()=>{if(gen!==S.gen)return;S.hintWait=false;S.msg={k:'err',t:'Stockfish konnte nicht geladen werden.'};paintP()});
+    return;
+  }
+  const e=S.game.move(S.sol[S.ply]);S.game.undo();
+  if(S.hintLvl<1){S.hintLvl=1;S.msg={k:'you',t:'Tipp: Gesucht ist ein '+PNAME[e.piece]+'zug – die Figur ist markiert.'}}
+  else{S.hintLvl=2;S.hintArrow={fen:S.game.fen(),f:e.from,t:e.to};S.msg={k:'you',t:'Der Pfeil zeigt den Zug.'}}
+  paintP();
+}
+function puzShow(){
+  const S=TP;if(!userTurn(S)||S.phase!=='puz')return;
+  S.shown=true;S.lineErr++;
+  const e=S.game.move(S.sol[S.ply]);S.game.undo();
+  puzMove(S,e.from,e.to);
+}
+function rate(t,score){
+  const z=PZ(),exp=1/(1+Math.pow(10,(t.r-z.r)/400)),k=z.rn<10?40:24;
+  const d=Math.round(k*(score-exp));z.r=Math.max(100,z.r+d);z.rn++;
+  z.rh=(z.rh||[]).concat([[Date.now(),z.r]]).slice(-100);
+  return d;
+}
+function puzDone(S,ok,why){
+  const t=S.pz,z=PZ(),before=openStages();
+  S.finished=true;S.busy=false;S.sel=null;S.hintArrow=null;
+  const clean=ok&&!S.lineErr&&!S.shown&&!S.hintUsed;
+  const st=Object.assign({ok:0,fail:0,last:0},z.s[t.id]);
+  if(ok)st.ok++;else st.fail++;
+  st.last=Date.now();if(clean)st.clean=1;
+  if(ok&&S.phase==='endg')st.best=Math.min(st.best||999,S.moves);
+  let dr=null;
+  if(t.sol&&!st.rated){st.rated=1;dr=rate(t,clean?1:0)}
+  z.s[t.id]=st;
+  P.days[today()]=(P.days[today()]||0)+1;
+  save();
+  const ni=openStages().findIndex((x,i)=>x&&!before[i]);
+  S.result={ok,clean,dr,why,newStage:ni>=0?STAGES[ni].n:null};
+  S.msg={k:ok?'ok':'err',t:ok?(clean?'Gelöst!':'Gelöst – mit Hilfe.'):why||'Nicht geschafft.'};
+  paintP();
+}
+
+// Endspiele gegen Stockfish: Ziel erreichen, bevor die Züge ausgehen
+function endMove(S,from,to){
+  const m=S.game.move({from,to,promotion:'q'});
+  if(!m){S.sel=null;renderBoard();return}
+  S.last=[m.from,m.to];S.sel=null;S.moves++;S.hintArrow=null;
+  if(m.promotion)S.promoted=true;
+  if(endCheck(S,false))return;
+  S.busy=true;S.msg={k:'you',t:'Stockfish überlegt …'};paintP();
+  const gen=S.gen;
+  Eng.analyse(S.game.fen(),{ms:450,multipv:1}).then(a=>{
+    if(gen!==S.gen)return;
+    if(!a.best){S.busy=false;endCheck(S,true);return}
+    const mv=S.game.move({from:a.best.slice(0,2),to:a.best.slice(2,4),promotion:a.best[4]||'q'});S.game.undo();
+    animateMove(S,mv.san,()=>{
+      if(gen!==S.gen)return;
+      S.game.move(mv.san);S.last=[mv.from,mv.to];S.busy=false;
+      if(endCheck(S,true))return;
+      const left=S.pz.lim-S.moves;
+      S.msg={k:'you',t:'Stockfish spielt '+de(mv.san)+'. Noch '+left+(left===1?' Zug.':' Züge.')};
+      paintP();
+    });
+  },()=>{if(gen!==S.gen)return;S.busy=false;S.msg={k:'err',t:'Stockfish konnte nicht geladen werden (keine Verbindung?).'};paintP()});
+}
+function endCheck(S,afterOpp){
+  const g=S.game,t=S.pz;
+  const mine=ty=>g.board().reduce((n,r)=>n+r.filter(p=>p&&p.color===S.side&&p.type===ty).length,0);
+  if(g.in_checkmate()){puzDone(S,g.turn()!==S.side,g.turn()!==S.side?'Schachmatt in '+S.moves+' Zügen.':'Du bist matt gesetzt worden.');return true}
+  if(g.in_stalemate()){puzDone(S,false,'Patt – das ist nur Remis. Lass dem König immer ein freies Feld.');return true}
+  if(g.insufficient_material()){puzDone(S,false,'Es ist nicht mehr genug Material zum Mattsetzen da.');return true}
+  if(g.in_threefold_repetition()){puzDone(S,false,'Dreimalige Stellungswiederholung – Remis.');return true}
+  if(t.goal==='promote'&&afterOpp&&S.promoted){
+    if(mine('q')){puzDone(S,true,'Neue Dame in '+S.moves+' Zügen – und sie ist sicher.');return true}
+    puzDone(S,false,'Die neue Dame ging sofort verloren.');return true;
+  }
+  if(t.goal==='promote'&&!mine('p')&&!mine('q')){puzDone(S,false,'Der Bauer ist verloren gegangen.');return true}
+  if(afterOpp&&S.moves>=t.lim){puzDone(S,false,'Die '+t.lim+' Züge sind aufgebraucht.');return true}
+  return false;
+}
+
+/* Ansicht */
+function miniFen(fen){
+  const g=new Chess(fen),b=g.board(),w=g.turn()==='w';let out='';
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){
+    const rr=w?r:7-r,ff=w?f:7-f,p=b[rr][ff];
+    out+='<i class="'+((rr+ff)%2===0?'l':'d')+'">'+(p?'<b class="'+p.color+'">'+GLYPH[p.type]+'︎</b>':'')+'</i>';
+  }
+  return '<div class="mini" aria-hidden="true">'+out+'</div>';
+}
+const taskPips=ids=>'<span class="pips">'+ids.map(id=>'<i class="'+(solved(id)?(PS(id).clean||TASK[id].goal?'m':'l'):'')+'"></i>').join('')+'</span>';
+function pathHTML(){
+  const nx=nextPathTask();
+  return '<ol class="path">'+STAGES.map((s,i)=>{
+    const c=stageCount(i),n=s.ids.length,open=unlocked(i),done=c===n,cur=nx&&nx.si===i;
+    return '<li><button class="stg'+(done?' done':'')+(cur?' cur':'')+(open?'':' lock')+'" data-stage="'+i+'"'+(open?'':' disabled')+'>'+
+      '<span class="num">'+(done?I('check'):open?(i+1):I('lock'))+'</span>'+
+      '<span class="info"><b>'+esc(s.n)+'</b><span class="s">'+esc(s.d)+'</span>'+taskPips(s.ids)+'</span>'+
+      '<span class="cnt">'+c+'/'+n+'</span></button></li>';
+  }).join('')+'</ol><p class="note">Eine Stufe wird frei, sobald du 70 % der vorherigen gelöst hast. Grün = ohne Hilfe gelöst, gelb = mit Hilfe.</p>';
+}
+function themesHTML(){
+  const grp=(g,title)=>'<h2 class="sect grp-h">'+title+'</h2><div class="grid2">'+THEMES.filter(t=>t.g===g).map(t=>{
+    const ids=themeTasks(t.k),c=ids.filter(solved).length;
+    return '<button class="opg" data-theme="'+t.k+'">'+miniFen(TASK[ids[0]].fen)+'<div class="info"><div class="row"><h3>'+esc(t.n)+'</h3></div>'+
+      '<div class="s">'+esc(t.d)+'</div><div class="s">'+c+' von '+ids.length+' gelöst</div>'+progBar(c,0,ids.length)+'</div><span class="chev">'+I('chevR')+'</span></button>';
+  }).join('')+'</div>';
+  return grp('taktik','Taktik')+grp('grund','Grundlagen');
+}
+function renderPuzHome(v){
+  const z=PZ(),done=TASKS.filter(t=>solved(t.id)).length,nx=nextPathTask();
+  v.innerHTML=pageHead('Aufgaben','Taktik und Grundlagen – Schritt für Schritt im Lernpfad oder frei nach Thema.',null,
+      stat(z.rn?z.r:'–','Taktik-Wertung')+stat(done+'<small>/'+TASKS.length+'</small>','gelöst'))+
+    (nx?'<button class="mix" data-pnext><div><b>'+(done?'Weiter im Lernpfad':'Lernpfad starten')+'</b><span>Stufe '+(nx.si+1)+': '+esc(STAGES[nx.si].n)+'</span></div><span class="go-ic">'+I('arrowR')+'</span></button>'
+      :'<div class="card idea"><b>Lernpfad geschafft</b>Alle freigeschalteten Aufgaben sind gelöst. Übe frei nach Thema oder mit zufälligen Aufgaben weiter.</div>')+
+    '<div class="filters"><div class="seg" role="group" aria-label="Ansicht">'+[['pfad','Lernpfad'],['themen','Themen']].map(([k,l])=>'<button data-ptab="'+k+'" aria-pressed="'+(puzTab===k)+'">'+l+'</button>').join('')+'</div>'+
+    btn('b-rand','shuffle','Zufällige Aufgabe',{v:'sec',cls:'sm'})+'</div>'+
+    (puzTab==='pfad'?pathHTML():themesHTML());
+  const nb=v.querySelector('[data-pnext]');if(nb)nb.onclick=()=>startTask(nx.id,STAGES[nx.si].ids,{k:'path',si:nx.si});
+  v.querySelectorAll('[data-ptab]').forEach(b=>b.onclick=()=>{puzTab=b.dataset.ptab;renderPuzzles()});
+  v.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{if(!b.disabled)startStage(+b.dataset.stage)});
+  v.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>startTheme(b.dataset.theme));
+  v.querySelector('#b-rand').onclick=startRandom;
+}
+function puzMovesCard(S){
+  const h=S.game.history();if(!h.length)return '';
+  const f=S.pz.fen.split(' ');let n=+f[5]||1,w=f[1]==='w';
+  return '<div class="card moves">'+h.map((m,i)=>{const s=(w?n+'.':(i===0?n+'…':''))+'<span>'+esc(de(m))+'</span>';if(!w)n++;w=!w;return s}).join(' ')+'</div>';
+}
+function renderPuzzles(){
+  const S=TP,v=$('#v-aufgaben');
+  v.classList.remove('narrow');
+  if(!S.pz){renderPuzHome(v);return}
+  const t=S.pz,th=THEME[t.th],z=PZ(),end=S.phase==='endg',ut=userTurn(S);
+  const src=S.src.k==='path'?'Lernpfad · Stufe '+(S.src.si+1)+': '+STAGES[S.src.si].n:S.src.k==='theme'?'Thema: '+th.n:'Zufällige Aufgabe';
+  const sub=esc(src)+(S.queue.length>1?' · Aufgabe '+(S.qi+1)+' von '+S.queue.length:'');
+  const meta=end?stat(S.moves+'<small>/'+t.lim+'</small>','Züge'):stat(t.r,'Schwierigkeit')+stat(z.rn?z.r:'–','Deine Wertung');
+  const dots=S.queue.length>1?'<div class="dots" aria-label="Aufgaben in dieser Reihe">'+S.queue.map((id,i)=>'<i class="'+(i===S.qi&&!S.finished?'cur':solved(id)?(PS(id).clean||TASK[id].goal?'ok':'err'):'')+'"></i>').join('')+'</div>':'';
+  let bottom;
+  if(!S.finished){
+    bottom=end
+      ?'<div class="ctrl">'+btn('b-phint','bulb','Tipp',{v:'sec',dis:!ut||S.hintWait})+btn('b-pagain','restart','Neu starten',{v:'sec'})+btn('b-phome','x','Beenden',{v:'sec'})+'</div>'
+      :'<div class="ctrl">'+btn('b-phint','bulb','Tipp',{v:'sec',dis:!ut||S.hintLvl>=2})+btn('b-pshow','eye','Lösung',{v:'sec',dis:!ut,cls:S.errHere>=3?'is-hot':''})+btn('b-pskip','skip','Nächste',{v:'sec',title:'Aufgabe überspringen'})+'</div>';
+  }else{
+    const r=S.result,last=S.src.k!=='rand'&&S.qi+1>=S.queue.length&&!(S.src.k==='path'&&nextPathTask());
+    const lines=(r.why&&r.ok?'<p class="small">'+esc(r.why)+'</p>':'')+(!r.ok&&r.why?'<p class="small">'+esc(r.why)+'</p>':'')+
+      (r.dr!=null?'<p class="small muted">Taktik-Wertung: '+z.r+' ('+(r.dr>=0?'+':'−')+Math.abs(r.dr)+')</p>':t.sol?'<p class="small muted">Gewertet wird nur der erste Versuch einer Aufgabe.</p>':'')+
+      (r.ok&&!r.clean&&t.sol?'<p class="small muted">Ohne Fehler und ohne Tipp zählt sie als sicher gelöst.</p>':'')+
+      (r.newStage?'<p class="small q">Neue Stufe freigeschaltet: '+esc(r.newStage)+'</p>':'');
+    bottom=resultCard(r.ok?(r.clean||end?'ok':'meh'):'bad',r.ok?(r.clean||end?'trophy':'check'):'restart',r.ok?(end?'Geschafft!':r.clean?'Gelöst!':'Gelöst'):'Nicht geschafft',lines,
+      '<div class="btnrow">'+(last?btn('b-phome','grid','Zur Übersicht'):btn('b-pnext','arrowR','Nächste Aufgabe'))+btn('b-pagain','restart','Nochmal',{v:'sec'})+'</div>');
+  }
+  const explain=(end&&!S.finished)?'':(S.finished&&(t.x||th.idea))?'<div class="card idea"><b>'+esc(t.n)+'</b>'+esc(t.x||th.idea)+'</div>':'';
+  v.innerHTML='<button class="link backl" id="b-pback">'+I('chevL')+'Alle Aufgaben</button>'+
+    pageHead(esc(taskTitle(t,S.finished)),sub,S.side,meta)+
+    '<div class="stage"><div class="boardcol">'+dots+
+      '<div class="boardwrap"><div class="board"></div></div>'+
+    '</div><div class="panel">'+
+      '<div class="msg" data-k="'+(S.msg?S.msg.k:'')+'" role="status"><i></i><span>'+esc(S.msg?S.msg.t:'')+'</span>'+(S.busy&&end?'<span class="think"></span>':'')+'</div>'+
+      '<div class="card goal"><span class="kicker">'+esc(th.n)+'</span><h3>'+esc(goalText(t))+'</h3>'+(end?'<p class="small muted">'+esc(t.x)+'</p>':'')+'</div>'+
+      bottom+explain+puzMovesCard(S)+
+      (!end&&!S.finished?'<details class="card"><summary>Worum geht es bei „'+esc(th.n)+'“?</summary><p>'+esc(th.idea)+'</p></details>':'')+
+    '</div></div>';
+  renderBoard();
+  boardEl().addEventListener('pointerdown',onDown);
+  const on=(id,f)=>{const x=v.querySelector('#'+id);if(x)x.onclick=f};
+  on('b-pback',puzHome);on('b-phome',puzHome);on('b-phint',puzHint);on('b-pshow',puzShow);
+  on('b-pskip',nextTask);on('b-pnext',nextTask);on('b-pagain',()=>startTask(t.id,S.queue,S.src));
+}
+function puzCard(){
+  const z=PZ(),done=TASKS.filter(t=>solved(t.id)).length,clean=TASKS.filter(t=>PS(t.id).clean).length;
+  return '<div class="card"><div class="card-h"><h3>Aufgaben</h3><a class="link" href="#aufgaben">Öffnen'+I('chevR')+'</a></div>'+
+    '<div class="tiles">'+tile(done+'<small>/'+TASKS.length+'</small>','gelöst')+tile(clean,'ohne Hilfe','up')+tile(z.rn?z.r:'–','Taktik-Wertung')+'</div></div>';
+}
+
 /* ---------- Partie-Analyse ---------- */
 // Bewertungsklassen im Stil von chess.com: Symbol + Farbe + Name (nie nur Farbe)
 const CLS={
@@ -1879,6 +2264,15 @@ function mergeP(a,b){
   o.tot={ok:Math.max(a.tot?.ok||0,b.tot?.ok||0),err:Math.max(a.tot?.err||0,b.tot?.err||0)};
   const gm=new Map();[...(a.games||[]),...(b.games||[])].forEach(g=>{const x=gm.get(g.id);if(!x||(!x.an&&g.an))gm.set(g.id,g)});
   o.games=[...gm.values()].sort((x,y)=>x.id-y.id).slice(-200);
+  const pa=a.puz||{},pb=b.puz||{};
+  keys(pa.s,pb.s).forEach(k=>{const x=(pa.s||{})[k],y=(pb.s||{})[k];
+    if(!x||!y){o.puz.s[k]=x||y;return}
+    const m={ok:Math.max(x.ok||0,y.ok||0),fail:Math.max(x.fail||0,y.fail||0),last:Math.max(x.last||0,y.last||0)};
+    if(x.clean||y.clean)m.clean=1;if(x.rated||y.rated)m.rated=1;
+    const bst=Math.min(x.best||999,y.best||999);if(bst<999)m.best=bst;
+    o.puz.s[k]=m});
+  const wr=(pb.rn||0)>(pa.rn||0)?pb:pa;
+  o.puz.r=wr.r||800;o.puz.rn=wr.rn||0;o.puz.rh=(wr.rh||[]).slice(-100);
   return o;
 }
 function scheduleFlush(){if(!syncOn)return;setSync('saving');clearTimeout(ft);ft=setTimeout(sync,800)}
@@ -1901,7 +2295,7 @@ function sync(){
 }
 function refreshViews(){
   const a=document.activeElement;if(a&&a.tagName==='INPUT')return;
-  if(!$('#v-liste').hidden)renderList();if(!$('#v-stats').hidden)renderStats();if(!$('#v-analyse').hidden&&!AJ)renderAnalyse();
+  if(!$('#v-liste').hidden)renderList();if(!$('#v-stats').hidden)renderStats();if(!$('#v-analyse').hidden&&!AJ)renderAnalyse();if(!$('#v-aufgaben').hidden&&!TP.pz)renderPuzzles();
 }
 function startCloud(){
   const uid=auth.user.id;let owner=null;try{owner=localStorage.getItem(SK+'-owner')}catch(e){}
@@ -1959,6 +2353,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(dirty){clearTimeout(ft);sync()}}
   else if(!flushing)sync();
 });
+
 window.addEventListener('hashchange',route);
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&T.sel){T.sel=null;renderBoard()}
@@ -1968,7 +2363,7 @@ window.addEventListener('keydown',e=>{
 let lastMode=null;try{lastMode=localStorage.getItem(SK+'-mode')}catch(e){}
 if(lastMode&&setPool(TT,lastMode)){TT.count=0;nextLine(TT)}
 restoreGame();
-$('#tabs').innerHTML=[['ueben','grid','Üben'],['liste','book','Eröffnungen'],['partie','swords','Partie'],['analyse','activity','Analyse'],['stats','bars','Fortschritt']]
+$('#tabs').innerHTML=[['ueben','grid','Üben'],['liste','book','Eröffnungen'],['aufgaben','target','Aufgaben'],['partie','swords','Partie'],['analyse','activity','Analyse'],['stats','bars','Fortschritt']]
   .map(([k,ic,l])=>'<a href="#'+k+'" data-v="'+k+'" title="'+l+'">'+I(ic)+'<span>'+l+'</span></a>').join('');
 fromEmailLink();
 route();
@@ -1977,3 +2372,4 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 </script>
 </body>
 </html>
+
