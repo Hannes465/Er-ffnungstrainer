@@ -1,5 +1,5 @@
-const C='eroeffnungen-v12';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png',
+const C='eroeffnungen-v13';
+const SHELL=['./','./index.html','./taktik.js','./manifest.webmanifest','./icon-180.png','./icon-192.png',
   'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

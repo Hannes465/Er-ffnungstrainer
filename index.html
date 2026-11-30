@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="taktik.js"></script>
 <style>
 
 :root{
@@ -611,11 +612,11 @@ OPENINGS.forEach(o=>{
 
 /* ---------- Speicher ---------- */
 const SK='eroeffnungstrainer-v1';
-let P={lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:800,rn:0,rh:[]}};
+let P={lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:1200,rn:0,rh:[]}};
 try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s&&s.lines)P=Object.assign(P,s)}catch(e){}
 function saveLocal(){try{localStorage.setItem(SK,JSON.stringify(P))}catch(e){}}
 function save(){saveLocal();if(syncOn){dirty=true;scheduleFlush()}}
-const emptyP=()=>({lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:800,rn:0,rh:[]}});
+const emptyP=()=>({lines:{},pos:{},days:{},tot:{ok:0,err:0},games:[],puz:{s:{},r:1200,rn:0,rh:[]}});
 const today=()=>new Date().toISOString().slice(0,10);
 const LS=k=>P.lines[k]||{box:0,seen:0,perfect:0,last:0};
 
@@ -1494,15 +1495,15 @@ const THEMES=[
   {k:'mattfuehr',g:'grund',n:'Mattführung',d:'Mit wenig Material gegen Stockfish mattsetzen.',idea:''},
   {k:'bauer',g:'grund',n:'Bauer zur Dame',d:'Durchbruch, Opposition und Umwandlung.',goal:'Bring einen Bauern durch.',
     idea:'Im Endspiel entscheidet oft ein einzelner Bauer. Zähle die Züge bis zur Umwandlung, bevor du losläufst.'},
-  {k:'gabel',g:'taktik',n:'Gabel',d:'Eine Figur greift zwei Ziele gleichzeitig an.',goal:'Finde die Gabel und gewinne Material.',
+  {k:'gabel',g:'einstieg',n:'Gabel',d:'Eine Figur greift zwei Ziele gleichzeitig an.',goal:'Finde die Gabel und gewinne Material.',
     idea:'Springer, Bauern und Damen sind die besten Gabelfiguren. Suche ungedeckte Figuren und den König: Zwei Ziele auf einmal kann der Gegner selten beide retten.'},
-  {k:'fessel',g:'taktik',n:'Fesselung',d:'Eine Figur kann nicht ziehen, ohne Wertvolleres preiszugeben.',goal:'Nutze die Fesselung und gewinne Material.',
+  {k:'fessel',g:'einstieg',n:'Fesselung',d:'Eine Figur kann nicht ziehen, ohne Wertvolleres preiszugeben.',goal:'Nutze die Fesselung und gewinne Material.',
     idea:'Eine gefesselte Figur ist ein ideales Ziel: Greif sie mit etwas Billigem an – sie kann nicht weglaufen.'},
-  {k:'spiess',g:'taktik',n:'Spieß',d:'Die wertvolle Figur muss weichen, die dahinter fällt.',goal:'Finde den Spieß und gewinne Material.',
+  {k:'spiess',g:'einstieg',n:'Spieß',d:'Die wertvolle Figur muss weichen, die dahinter fällt.',goal:'Finde den Spieß und gewinne Material.',
     idea:'Die umgekehrte Fesselung: Vorn steht die wertvollere Figur, oft der König. Sie muss ausweichen, und die Figur dahinter geht verloren.'},
-  {k:'abzug',g:'taktik',n:'Abzug & Doppelschach',d:'Eine Figur zieht weg und gibt die Linie einer anderen frei.',goal:'Finde den Abzug.',
+  {k:'abzug',g:'einstieg',n:'Abzug & Doppelschach',d:'Eine Figur zieht weg und gibt die Linie einer anderen frei.',goal:'Finde den Abzug.',
     idea:'Beim Abzug greifen zwei Figuren zugleich an: die ziehende und die, deren Linie frei wird. Ist eine davon ein Schach, bleibt keine Zeit für beides.'},
-  {k:'matt2',g:'taktik',n:'Matt in 2',d:'Opfer öffnen den Weg zum Mattbild.',goal:'Setze matt in zwei Zügen.',
+  {k:'matt2',g:'einstieg',n:'Matt in 2',d:'Opfer öffnen den Weg zum Mattbild.',goal:'Setze matt in zwei Zügen.',
     idea:'Oft öffnet ein Opfer den Weg zu einem bekannten Mattbild. Prüfe zuerst alle Schachs und alle Schlagzüge – auch die verrückten.'}
 ];
 const THEME={};THEMES.forEach(t=>THEME[t.k]=t);
@@ -1564,23 +1565,64 @@ RAW.forEach(r=>{
   addTask(o);
   if(o.sol)addTask(Object.assign({},o,{id:o.id+'s',fen:flipFen(o.fen),sol:o.sol.map(flipSan),alts:o.alts&&o.alts.map(a=>a.map(flipSan)),r:o.r+50,flip:true}));
 });
-const themeTasks=k=>TASKS.filter(t=>t.th===k).sort((a,b)=>(!!a.flip-!!b.flip)||(a.r-b.r)).map(t=>t.id);
+// Lichess-Aufgaben (CC0, database.lichess.org): Gegner zieht zuerst, dann bist du dran
+const TAGDE={fork:'Gabel',pin:'Fesselung',skewer:'Spieß',discoveredAttack:'Abzug',discoveredCheck:'Abzugsschach',doubleCheck:'Doppelschach',
+  sacrifice:'Opfer',deflection:'Ablenkung',attraction:'Hinlenkung',clearance:'Räumung',interference:'Verstellung',intermezzo:'Zwischenzug',
+  quietMove:'Stiller Zug',xRayAttack:'Röntgenangriff',hangingPiece:'Hängende Figur',trappedPiece:'Gefangene Figur',capturingDefender:'Verteidiger schlagen',
+  exposedKing:'Offener König',kingsideAttack:'Königsangriff',queensideAttack:'Damenflügelangriff',attackingF2F7:'Angriff auf f7',
+  mateIn1:'Matt in 1',mateIn2:'Matt in 2',mateIn3:'Matt in 3',mateIn4:'Matt in 4',mateIn5:'Langes Matt',backRankMate:'Grundreihenmatt',
+  smotheredMate:'Ersticktes Matt',anastasiaMate:'Anastasias Matt',arabianMate:'Arabisches Matt',bodenMate:'Bodens Matt',hookMate:'Hakenmatt',
+  dovetailMate:'Schwalbenschwanzmatt',epauletteMate:'Epaulettenmatt',operaMate:'Opernmatt',pillsburysMate:'Pillsburys Matt',morphysMate:'Morphys Matt',
+  promotion:'Umwandlung',underPromotion:'Unterverwandlung',advancedPawn:'Freibauer',zugzwang:'Zugzwang',defensiveMove:'Verteidigung',equality:'Rettung',
+  enPassant:'En passant',castling:'Rochade',endgame:'Endspiel',middlegame:'Mittelspiel',opening:'Eröffnung',rookEndgame:'Turmendspiel',
+  pawnEndgame:'Bauernendspiel',bishopEndgame:'Läuferendspiel',knightEndgame:'Springerendspiel',queenEndgame:'Damenendspiel',queenRookEndgame:'Schwerfigurenendspiel',
+  mate:'Matt',crushing:'Entscheidender Vorteil',advantage:'Vorteil'};
+const MOTIFS=[ // Taktik-Themen zum freien Üben: [Schlüssel, Name, Beschreibung, Lichess-Tags]
+  ['fork','Gabel','Eine Figur greift zwei Ziele an.',['fork']],
+  ['pin','Fesselung','Die Figur darf nicht weg.',['pin']],
+  ['skewer','Spieß & Röntgen','Vorn weicht, hinten fällt.',['skewer','xRayAttack']],
+  ['disc','Abzug & Doppelschach','Eine Figur zieht, eine andere greift an.',['discoveredAttack','discoveredCheck','doubleCheck']],
+  ['sac','Opfer','Material geben, um mehr zu bekommen.',['sacrifice']],
+  ['defl','Ablenkung & Hinlenkung','Verteidiger weglocken, Figuren auf schlechte Felder zwingen.',['deflection','attraction','capturingDefender','interference','clearance']],
+  ['quiet','Stille Züge & Zwischenzüge','Kein Schach, kein Schlagzug – und trotzdem entscheidend.',['quietMove','intermezzo','zugzwang']],
+  ['king','Königsangriff','Der König steht offen.',['kingsideAttack','exposedKing','attackingF2F7']],
+  ['m2','Matt in 2','Kurze, erzwungene Mattführungen.',['mateIn2']],
+  ['m3','Matt in 3 und mehr','Lange Mattkombinationen.',['mateIn3','mateIn4','mateIn5']],
+  ['pawn','Freibauer & Umwandlung','Bauern zur Dame bringen.',['advancedPawn','promotion','underPromotion']],
+  ['endg','Endspieltaktik','Präzision mit wenig Material.',['rookEndgame','pawnEndgame','bishopEndgame','knightEndgame','queenEndgame','queenRookEndgame']],
+  ['def','Verteidigung','Finde den einzigen Rettungszug.',['defensiveMove','equality']]
+];
+const MOTIF_ORDER=['mateIn1','mateIn2','mateIn3','mateIn4','mateIn5','backRankMate','smotheredMate','anastasiaMate','arabianMate','bodenMate','hookMate','dovetailMate','epauletteMate','operaMate','pillsburysMate','morphysMate',
+  'doubleCheck','discoveredCheck','discoveredAttack','fork','skewer','pin','xRayAttack','deflection','attraction','capturingDefender','interference','clearance','intermezzo','quietMove','zugzwang',
+  'trappedPiece','sacrifice','promotion','underPromotion','advancedPawn','defensiveMove','equality','hangingPiece','kingsideAttack','exposedKing','attackingF2F7'];
+if(typeof LICHESS!=='undefined')LICHESS.forEach(([lid,fen,mv,r,tg])=>{
+  const tags=tg.split(' '),main=MOTIF_ORDER.find(x=>tags.includes(x));
+  addTask({id:'L'+lid,lid,th:'lichess',fen,uci:mv.split(' '),r,tags,sol:null,n:main?TAGDE[main]:'Taktik'});
+});
+const LTASKS=TASKS.filter(t=>t.lid);
+MOTIFS.forEach(([k,n,d,tags])=>{const t={k:'L:'+k,g:'taktik',n,d,tags,idea:d};THEMES.push(t);THEME[t.k]=t});
+THEME.lichess={k:'lichess',g:'-',n:'Taktik',d:'',idea:''};
+function themeTasks(k){
+  const th=THEME[k];
+  if(th.tags)return LTASKS.filter(t=>th.tags.some(x=>t.tags.includes(x))).sort((a,b)=>a.r-b.r).map(t=>t.id);
+  return TASKS.filter(t=>t.th===k).sort((a,b)=>(!!a.flip-!!b.flip)||(a.r-b.r)).map(t=>t.id);
+}
+// Lernpfad-Stufen aus Lichess-Aufgaben nach Wertung
+const BANDS=[[900,1200],[1200,1450],[1450,1700],[1700,1900],[1900,2100],[2100,2300],[2300,2500],[2500,3500]];
+const bandIds=(lo,hi,n)=>{const l=LTASKS.filter(t=>t.r>=lo&&t.r<hi).sort((a,b)=>a.lid<b.lid?-1:1);const step=Math.max(1,Math.floor(l.length/n));return l.filter((x,i)=>i%step===0).slice(0,n).map(t=>t.id)};
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
 const STAGES=[
   {n:'Erste Matts',d:'Turm, Dame und die Grundreihe.',ids:['m11','m12','m10','m1','m2']},
   {n:'Dame gegen König',d:'Dein erstes Matt gegen Stockfish.',ids:['e1']},
-  {n:'Gabeln',d:'Zwei Ziele mit einem Zug.',ids:['g4','g5','g1','g6','g2','g3']},
   {n:'Mattbilder',d:'Kuss des Todes, ersticktes Matt, Anastasia und mehr.',ids:['m9','m3','m4','m6','m5','m8','m7']},
+  {n:'Taktische Grundmotive',d:'Gabel, Fesselung, Spieß, Abzug, Matt in 2.',ids:['g1','g3','f1','f2','s2','s3','a2','a1','x1','x3']},
   {n:'Matt mit Türmen',d:'Mit zwei Türmen und mit einem Turm.',ids:['e3','e2']},
-  {n:'Fesselung',d:'Gefesselte Figuren gewinnen.',ids:['f1','f3','f2']},
-  {n:'Spieß',d:'Der König weicht, dahinter fällt etwas.',ids:['s1','s2','s4','s3']},
-  {n:'Abzug & Doppelschach',d:'Zwei Angriffe mit einem Zug.',ids:['a2','a3','a1']},
-  {n:'Bauer zur Dame',d:'Opposition, Durchbruch, Turmendspiel.',ids:['e6','u1','e7']},
-  {n:'Matt in 2',d:'Opfer, die zum Mattbild führen.',ids:['x1','d1','x2','x3']},
-  {n:'Mit Schwarz',d:'Dieselben Motive aus der anderen Richtung.',ids:['m4s','g1s','f1s','s2s','a2s','x1s','m7s','g3s']},
-  {n:'Meisterstück',d:'Matt mit zwei Läufern und mit Läufer und Springer.',ids:['e4','e5']}
+  {n:'Bauer zur Dame',d:'Opposition, Durchbruch, Turmendspiel.',ids:['e6','u1','e7']}
 ];
+BANDS.forEach(([lo,hi],i)=>{const ids=bandIds(lo,hi,12);if(ids.length)STAGES.push({n:'Taktik '+ROMAN[i],d:'Lichess-Aufgaben mit Wertung '+(hi>3000?lo+'+':lo+'–'+hi)+'.',ids});
+  if(i===3)STAGES.push({n:'Meisterstück',d:'Matt mit zwei Läufern und mit Läufer und Springer.',ids:['e4','e5']})});
 
-function PZ(){if(!P.puz||!P.puz.s)P.puz={s:{},r:800,rn:0,rh:[]};return P.puz}
+function PZ(){if(!P.puz||!P.puz.s)P.puz={s:{},r:1200,rn:0,rh:[]};return P.puz}
 const PS=id=>PZ().s[id]||{ok:0,fail:0,last:0};
 const solved=id=>PS(id).ok>0;
 const stageCount=i=>STAGES[i].ids.filter(solved).length;
@@ -1597,12 +1639,9 @@ function nextPathTask(){
 function goalText(t){
   if(t.goal==='mate')return 'Setze gegen Stockfish matt – in höchstens '+t.lim+' Zügen.';
   if(t.goal==='promote')return 'Mach gegen Stockfish eine neue Dame und behalte sie – in höchstens '+t.lim+' Zügen.';
-  if(t.goal)return t.goal;
-  if(t.th==='mattbild')return THEME.mattbild.goal;
-  if(t.sol[t.sol.length-1].includes('#')&&t.th!=='abzug')return 'Setze matt in '+Math.ceil(t.sol.length/2)+(t.sol.length>1?' Zügen.':' Zug.');
-  return THEME[t.th].goal;
+  return 'Finde den besten Zug.'; // bei Taktik wird die Idee nicht verraten
 }
-const taskTitle=(t,open)=>open?t.n:THEME[t.th].n; // Name erst nach dem Lösen, er verrät sonst das Motiv
+const taskTitle=(t,open)=>open||t.goal?t.n:'Finde den besten Zug'; // Motiv erst nach dem Lösen, es würde die Idee verraten
 
 const TP=newState('puzzle','v-aufgaben');TP.pz=null;TP.queue=[];TP.qi=0;TP.src=null;
 let puzTab='pfad';
@@ -1611,19 +1650,26 @@ function startTask(id,queue,src){
   const S=TP,t=TASK[id];
   Object.assign(S,{pz:t,queue:queue||[id],src:src||{k:'theme',th:t.th},game:new Chess(t.fen),ply:0,sel:null,last:null,busy:false,finished:false,
     errHere:0,lineErr:0,hintLvl:0,hintUsed:false,shown:false,hintArrow:null,result:null,draw:null,moves:0,promoted:false,sol:t.sol,gen:++GEN});
-  S.qi=Math.max(0,S.queue.indexOf(id));S.side=S.game.turn();S.phase=t.goal==='mate'||t.goal==='promote'?'endg':'puz';
+  if(t.uci&&!t.sol){const g=new Chess(t.fen),san=[];for(const u of t.uci){const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)break;san.push(m.san)}t.pre=san[0];t.sol=san.slice(1)}
+  S.sol=t.sol;S.off=t.pre?1:0;
+  S.qi=Math.max(0,S.queue.indexOf(id));S.side=t.pre?(S.game.turn()==='w'?'b':'w'):S.game.turn();S.phase=t.goal==='mate'||t.goal==='promote'?'endg':'puz';
   S.msg={k:'you',t:(S.side==='w'?'Weiß':'Schwarz')+' ist am Zug – du spielst '+(S.side==='w'?'Weiß.':'Schwarz.')};
+  if(t.pre){
+    S.busy=true;S.msg={k:'you',t:'Der Gegner zieht …'};const gen=S.gen;
+    setTimeout(()=>{if(gen!==S.gen)return;animateMove(S,t.pre,()=>{if(gen!==S.gen)return;
+      const m=S.game.move(t.pre);S.last=[m.from,m.to];S.busy=false;S.msg={k:'you',t:'Der Gegner spielt '+de(m.san)+'. Du bist am Zug.'};paintP()})},750);
+  }
   if(location.hash.slice(1)!=='aufgaben')location.hash='#aufgaben';else renderPuzzles();
   document.getElementById('main').scrollTop=0;
 }
 function puzHome(){TP.pz=null;TP.gen=++GEN;TP.busy=false;renderPuzzles()}
-function startTheme(k){const ids=themeTasks(k);startTask(ids.find(x=>!solved(x))||ids[0],ids,{k:'theme',th:k})}
+function startTheme(k){const ids=themeTasks(k),r=PZ().r-150;startTask(ids.find(x=>!solved(x)&&TASK[x].r>=r)||ids.find(x=>!solved(x))||ids[0],ids,{k:'theme',th:k})}
 function startStage(i){const ids=STAGES[i].ids;startTask(ids.find(x=>!solved(x))||ids[0],ids,{k:'path',si:i})}
 function startRandom(){
-  const r=PZ().r,pool=TASKS.filter(t=>THEME[t.th].g==='taktik'||t.th==='mattbild');
+  const r=PZ().r,pool=LTASKS.length?LTASKS:TASKS.filter(t=>t.sol);
   const fresh=pool.filter(t=>!solved(t.id)),use=fresh.length?fresh:pool;
   const cur=TP.pz&&TP.pz.id;
-  const pick=use.filter(t=>t.id!==cur).map(t=>({t,d:Math.abs(t.r-r)+Math.random()*250})).sort((a,b)=>a.d-b.d)[0];
+  const pick=use.filter(t=>t.id!==cur).map(t=>({t,d:Math.abs(t.r+50-r)+Math.random()*180})).sort((a,b)=>a.d-b.d)[0]; // leicht über der eigenen Wertung
   startTask((pick||{t:use[0]}).t.id,null,{k:'rand'});
 }
 function nextTask(){
@@ -1640,7 +1686,7 @@ function puzMove(S,from,to){
   const h=S.game.history();
   const m=S.game.move({from,to,promotion:'q'});
   if(!m){S.sel=null;renderBoard();return}
-  const line=[S.pz.sol,...(S.pz.alts||[])].find(l=>h.every((x,i)=>l[i]===x)&&l[S.ply]===m.san);
+  const line=[S.pz.sol,...(S.pz.alts||[])].find(l=>h.slice(S.off).every((x,i)=>l[i]===x)&&l[S.ply]===m.san);
   if(line||S.game.in_checkmate()){
     if(line)S.sol=line;
     S.last=[m.from,m.to];S.sel=null;S.ply++;S.errHere=0;S.hintLvl=0;S.hintArrow=null;
@@ -1777,7 +1823,7 @@ function themesHTML(){
     return '<button class="opg" data-theme="'+t.k+'">'+miniFen(TASK[ids[0]].fen)+'<div class="info"><div class="row"><h3>'+esc(t.n)+'</h3></div>'+
       '<div class="s">'+esc(t.d)+'</div><div class="s">'+c+' von '+ids.length+' gelöst</div>'+progBar(c,0,ids.length)+'</div><span class="chev">'+I('chevR')+'</span></button>';
   }).join('')+'</div>';
-  return grp('taktik','Taktik')+grp('grund','Grundlagen');
+  return grp('taktik','Taktik')+'<p class="note">'+LTASKS.length+' Taktikaufgaben aus der freien Aufgaben-Datenbank von lichess.org (CC0), Wertung '+Math.min(...LTASKS.map(t=>t.r))+' bis '+Math.max(...LTASKS.map(t=>t.r))+'.</p>'+grp('grund','Grundlagen')+grp('einstieg','Einstieg: Motive kennenlernen');
 }
 function renderPuzHome(v){
   const z=PZ(),done=TASKS.filter(t=>solved(t.id)).length,nx=nextPathTask();
@@ -1786,7 +1832,7 @@ function renderPuzHome(v){
     (nx?'<button class="mix" data-pnext><div><b>'+(done?'Weiter im Lernpfad':'Lernpfad starten')+'</b><span>Stufe '+(nx.si+1)+': '+esc(STAGES[nx.si].n)+'</span></div><span class="go-ic">'+I('arrowR')+'</span></button>'
       :'<div class="card idea"><b>Lernpfad geschafft</b>Alle freigeschalteten Aufgaben sind gelöst. Übe frei nach Thema oder mit zufälligen Aufgaben weiter.</div>')+
     '<div class="filters"><div class="seg" role="group" aria-label="Ansicht">'+[['pfad','Lernpfad'],['themen','Themen']].map(([k,l])=>'<button data-ptab="'+k+'" aria-pressed="'+(puzTab===k)+'">'+l+'</button>').join('')+'</div>'+
-    btn('b-rand','shuffle','Zufällige Aufgabe',{v:'sec',cls:'sm'})+'</div>'+
+    btn('b-rand','shuffle','Taktiktraining',{v:'sec',cls:'sm',title:'Aufgaben passend zu deiner Wertung'})+'</div>'+
     (puzTab==='pfad'?pathHTML():themesHTML());
   const nb=v.querySelector('[data-pnext]');if(nb)nb.onclick=()=>startTask(nx.id,STAGES[nx.si].ids,{k:'path',si:nx.si});
   v.querySelectorAll('[data-ptab]').forEach(b=>b.onclick=()=>{puzTab=b.dataset.ptab;renderPuzzles()});
@@ -1804,10 +1850,10 @@ function renderPuzzles(){
   v.classList.remove('narrow');
   if(!S.pz){renderPuzHome(v);return}
   const t=S.pz,th=THEME[t.th],z=PZ(),end=S.phase==='endg',ut=userTurn(S);
-  const src=S.src.k==='path'?'Lernpfad · Stufe '+(S.src.si+1)+': '+STAGES[S.src.si].n:S.src.k==='theme'?'Thema: '+th.n:'Zufällige Aufgabe';
+  const src=S.src.k==='path'?'Lernpfad · Stufe '+(S.src.si+1)+': '+STAGES[S.src.si].n:S.src.k==='theme'?'Thema: '+THEME[S.src.th].n:'Taktiktraining';
   const sub=esc(src)+(S.queue.length>1?' · Aufgabe '+(S.qi+1)+' von '+S.queue.length:'');
   const meta=end?stat(S.moves+'<small>/'+t.lim+'</small>','Züge'):stat(t.r,'Schwierigkeit')+stat(z.rn?z.r:'–','Deine Wertung');
-  const dots=S.queue.length>1?'<div class="dots" aria-label="Aufgaben in dieser Reihe">'+S.queue.map((id,i)=>'<i class="'+(i===S.qi&&!S.finished?'cur':solved(id)?(PS(id).clean||TASK[id].goal?'ok':'err'):'')+'"></i>').join('')+'</div>':'';
+  const dots=S.queue.length>1&&S.queue.length<=20?'<div class="dots" aria-label="Aufgaben in dieser Reihe">'+S.queue.map((id,i)=>'<i class="'+(i===S.qi&&!S.finished?'cur':solved(id)?(PS(id).clean||TASK[id].goal?'ok':'err'):'')+'"></i>').join('')+'</div>':'';
   let bottom;
   if(!S.finished){
     bottom=end
@@ -1822,16 +1868,18 @@ function renderPuzzles(){
     bottom=resultCard(r.ok?(r.clean||end?'ok':'meh'):'bad',r.ok?(r.clean||end?'trophy':'check'):'restart',r.ok?(end?'Geschafft!':r.clean?'Gelöst!':'Gelöst'):'Nicht geschafft',lines,
       '<div class="btnrow">'+(last?btn('b-phome','grid','Zur Übersicht'):btn('b-pnext','arrowR','Nächste Aufgabe'))+btn('b-pagain','restart','Nochmal',{v:'sec'})+'</div>');
   }
-  const explain=(end&&!S.finished)?'':(S.finished&&(t.x||th.idea))?'<div class="card idea"><b>'+esc(t.n)+'</b>'+esc(t.x||th.idea)+'</div>':'';
+  const tagNames=(t.tags||[]).filter(x=>TAGDE[x]&&!['mate','crushing','advantage','middlegame','opening','endgame'].includes(x)).map(x=>TAGDE[x]);
+  const explain=!S.finished?'':t.lid?'<div class="card idea"><b>'+esc(t.n)+'</b>'+(tagNames.length?'Motive: '+esc(tagNames.join(', '))+'. ':'')+
+      'Lichess-Wertung '+t.r+'. <a class="link" href="https://lichess.org/training/'+t.lid+'" target="_blank" rel="noopener">Auf Lichess ansehen</a></div>'
+    :(t.x||th.idea)?'<div class="card idea"><b>'+esc(t.n)+'</b>'+esc(t.x||th.idea)+'</div>':'';
   v.innerHTML='<button class="link backl" id="b-pback">'+I('chevL')+'Alle Aufgaben</button>'+
     pageHead(esc(taskTitle(t,S.finished)),sub,S.side,meta)+
     '<div class="stage"><div class="boardcol">'+dots+
       '<div class="boardwrap"><div class="board"></div></div>'+
     '</div><div class="panel">'+
       '<div class="msg" data-k="'+(S.msg?S.msg.k:'')+'" role="status"><i></i><span>'+esc(S.msg?S.msg.t:'')+'</span>'+(S.busy&&end?'<span class="think"></span>':'')+'</div>'+
-      '<div class="card goal"><span class="kicker">'+esc(th.n)+'</span><h3>'+esc(goalText(t))+'</h3>'+(end?'<p class="small muted">'+esc(t.x)+'</p>':'')+'</div>'+
+      (end?'<div class="card goal"><span class="kicker">'+esc(th.n)+'</span><h3>'+esc(goalText(t))+'</h3><p class="small muted">'+esc(t.x)+'</p></div>':'')+
       bottom+explain+puzMovesCard(S)+
-      (!end&&!S.finished?'<details class="card"><summary>Worum geht es bei „'+esc(th.n)+'“?</summary><p>'+esc(th.idea)+'</p></details>':'')+
     '</div></div>';
   renderBoard();
   boardEl().addEventListener('pointerdown',onDown);
@@ -2272,7 +2320,7 @@ function mergeP(a,b){
     const bst=Math.min(x.best||999,y.best||999);if(bst<999)m.best=bst;
     o.puz.s[k]=m});
   const wr=(pb.rn||0)>(pa.rn||0)?pb:pa;
-  o.puz.r=wr.r||800;o.puz.rn=wr.rn||0;o.puz.rh=(wr.rh||[]).slice(-100);
+  o.puz.r=wr.r||1200;o.puz.rn=wr.rn||0;o.puz.rh=(wr.rh||[]).slice(-100);
   return o;
 }
 function scheduleFlush(){if(!syncOn)return;setSync('saving');clearTimeout(ft);ft=setTimeout(sync,800)}
